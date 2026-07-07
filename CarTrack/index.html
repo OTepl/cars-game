@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Track Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <section id="screen-menu" class="screen">
+            <h1 class="title">Car Track Builder</h1>
+            <div class="menu-card">
+                <button class="btn btn-primary" onclick="startNewMap()">Nová prázdná mapa</button>
+                <div class="divider">nebo</div>
+                <input type="file" id="import-file" hidden onchange="importMap(event)">
+                <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">Importovat soubor (.json)</button>
+            </div>
+
+            <div class="saved-section">
+                <h3>Moje uložené mapy</h3>
+                <div id="saved-maps-list" class="map-grid"></div>
+            </div>
+        </section>
+
+        <section id="screen-editor" class="screen hidden">
+            <header class="editor-header">
+                <button class="btn btn-small" onclick="showScreen('screen-menu')">⬅ Menu</button>
+                <h2 id="current-map-name">Editor tratě</h2>
+                <div class="actions">
+                    <button class="btn btn-success" onclick="solvePath()">▶ Jet (A)</button>
+                    <button class="btn btn-primary" onclick="saveMap()">Uložit</button>
+                    <button class="btn btn-secondary" onclick="exportMap()">Export</button>
+                </div>
+            </header>
+
+            <div class="editor-layout">
+                <div id="grid-container">
+                    <div id="grid"></div>
+                </div>
+                
+                <div class="legend">
+                    <p>Tip: Klikáním na políčko měníš terén. Pořadí: Tráva ➔ Silnice ➔ Voda ➔ Start ➔ Cíl</p>
+                    <div class="legend-row">
+                        <div class="legend-item"><span class="box grass"></span> Tráva</div>
+                        <div class="legend-item"><span class="box road"></span> Silnice</div>
+                        <div class="legend-item"><span class="box water"></span> Voda</div>
+                        <div class="legend-item"><span class="box start"></span> Start (S)</div>
+                        <div class="legend-item"><span class="box finish"></span> Cíl (F)</div>
+                        <div class="legend-item"><span class="box path"></span> Cesta (A)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
